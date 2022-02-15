@@ -37,3 +37,8 @@ mm-key.json
 /yarn-error.log
 yarn-debug.log*
 .yarn-integrity
+
+
+.VSCodeCounter/*
+
+*/.DS_Store

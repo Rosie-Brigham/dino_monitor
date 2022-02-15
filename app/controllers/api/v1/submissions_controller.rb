@@ -28,7 +28,7 @@ module Api
           elsif site_present?
             Site.find_by(name: permitted_params[:site_filter]).submissions.with_attached_image.type_search(type_filter).with_tags(tag_filter)
           else
-            Submission.with_attached_image.type_search(type_filter).with_tags(tag_filter)
+            Submission.with_attached_image.includes([:site, :taggings, image_attachment: :blob]).type_search(type_filter).with_tags(tag_filter)
           end
         end
         
